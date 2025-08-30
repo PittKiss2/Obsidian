@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Completo de Obsidian - Tu Segundo Cerebro Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20 20h60v60H20z' fill='%23663399'/%3E%3C/svg%3E">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">
+                        <span class="logo-icon">🧠</span>
+                        <span class="logo-text">Curso Obsidian</span>
+                    </div>
+                </div>
+                <div class="header-center">
+                    <div class="search-container">
+                        <input type="text" id="global-search" placeholder="Buscar en el curso..." class="search-input">
+                        <button class="search-btn">🔍</button>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button id="theme-toggle" class="theme-toggle" title="Cambiar tema">🌙</button>
+                    <div class="progress-indicator">
+                        <span id="progress-text">0% completado</span>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="sidebar-nav">
+                    <div class="nav-section">
+                        <button class="nav-item dashboard-btn active" data-view="dashboard">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">Dashboard</span>
+                        </button>
+                        <button class="nav-item" data-view="favorites">
+                            <span class="nav-icon">⭐</span>
+                            <span class="nav-text">Favoritos</span>
+                        </button>
+                        <button class="nav-item" data-view="notes">
+                            <span class="nav-icon">📝</span>
+                            <span class="nav-text">Mis Notas</span>
+                        </button>
+                        <button class="nav-item" data-view="glossary">
+                            <span class="nav-icon">📖</span>
+                            <span class="nav-text">Glosario</span>
+                        </button>
+                        <button class="nav-item" data-view="resources">
+                            <span class="nav-icon">🔗</span>
+                            <span class="nav-text">Recursos</span>
+                        </button>
+                    </div>
+
+                    <div class="modules-section">
+                        <h3 class="section-title">Módulos del Curso</h3>
+                        <div id="modules-list" class="modules-list">
+                            <!-- Los módulos se cargarán dinámicamente -->
+                        </div>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Dashboard View -->
+                <div id="dashboard-view" class="content-view active">
+                    <div class="dashboard-header">
+                        <h1>Curso Completo de Obsidian</h1>
+                        <p class="course-subtitle">Domina Obsidian desde cero hasta convertirte en un experto en gestión personal del conocimiento</p>
+                        <img src="https://user-gen-media-assets.s3.amazonaws.com/gpt4o_images/04e5a4a2-ef77-44c3-9cae-9a9c4803d3fe.png" alt="Estructura del curso" class="course-diagram">
+                    </div>
+
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="total-lessons">0</div>
+                            <div class="stat-label">Lecciones totales</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completed-lessons">0</div>
+                            <div class="stat-label">Lecciones completadas</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="study-time">40+</div>
+                            <div class="stat-label">Horas de contenido</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">7</div>
+                            <div class="stat-label">Módulos</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-content">
+                        <div class="dashboard-section">
+                            <h2>Tu Progreso</h2>
+                            <div class="progress-overview">
+                                <div class="progress-circle">
+                                    <svg class="progress-ring" width="120" height="120">
+                                        <circle class="progress-ring-circle" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                                    </svg>
+                                    <div class="progress-percentage">0%</div>
+                                </div>
+                                <div class="progress-details">
+                                    <p>¡Excelente trabajo! Continúa aprendiendo para convertirte en un experto en Obsidian.</p>
+                                    <button id="continue-learning" class="btn btn--primary">Continuar aprendiendo</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-section">
+                            <h2>Módulos del Curso</h2>
+                            <div id="modules-overview" class="modules-overview">
+                                <!-- Los módulos se cargarán aquí -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lesson View -->
+                <div id="lesson-view" class="content-view">
+                    <div class="lesson-header">
+                        <nav class="lesson-breadcrumb">
+                            <span class="breadcrumb-item" id="current-module">Módulo</span>
+                            <span class="breadcrumb-separator">›</span>
+                            <span class="breadcrumb-item" id="current-lesson">Lección</span>
+                        </nav>
+                        <div class="lesson-actions">
+                            <button id="favorite-btn" class="action-btn" title="Añadir a favoritos">⭐</button>
+                            <button id="notes-btn" class="action-btn" title="Mis notas">📝</button>
+                        </div>
+                    </div>
+
+                    <div class="lesson-content">
+                        <h1 id="lesson-title">Título de la lección</h1>
+                        <div class="lesson-meta">
+                            <span class="lesson-type" id="lesson-type">Video</span>
+                            <span class="lesson-duration" id="lesson-duration">10 min</span>
+                        </div>
+
+                        <div id="lesson-body" class="lesson-body">
+                            <!-- Contenido de la lección -->
+                        </div>
+
+                        <div class="lesson-interactions">
+                            <div class="markdown-playground" id="markdown-playground" style="display: none;">
+                                <h3>Prueba Markdown en tiempo real:</h3>
+                                <div class="playground-container">
+                                    <textarea id="markdown-input" placeholder="Escribe Markdown aquí..."></textarea>
+                                    <div id="markdown-output" class="markdown-output"></div>
+                                </div>
+                            </div>
+
+                            <div class="personal-notes">
+                                <h3>Mis Notas Personales</h3>
+                                <textarea id="lesson-notes" placeholder="Escribe tus notas sobre esta lección..."></textarea>
+                                <button id="save-notes" class="btn btn--secondary">Guardar notas</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lesson-footer">
+                        <div class="lesson-navigation">
+                            <button id="prev-lesson" class="btn btn--outline">← Anterior</button>
+                            <button id="mark-complete" class="btn btn--primary">Marcar como completada</button>
+                            <button id="next-lesson" class="btn btn--outline">Siguiente →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Views -->
+                <div id="favorites-view" class="content-view">
+                    <h1>Lecciones Favoritas</h1>
+                    <div id="favorites-list" class="favorites-list">
+                        <p class="empty-state">No tienes lecciones favoritas aún. Marca algunas lecciones como favoritas para verlas aquí.</p>
+                    </div>
+                </div>
+
+                <div id="notes-view" class="content-view">
+                    <h1>Mis Notas</h1>
+                    <div id="notes-list" class="notes-list">
+                        <p class="empty-state">No tienes notas guardadas aún. Escribe notas en las lecciones para verlas aquí.</p>
+                    </div>
+                </div>
+
+                <div id="glossary-view" class="content-view">
+                    <h1>Glosario de Términos</h1>
+                    <div class="glossary-list">
+                        <div class="glossary-item">
+                            <h3>Bóveda (Vault)</h3>
+                            <p>Carpeta en tu computadora que contiene todas tus notas de Obsidian y configuraciones.</p>
+                        </div>
+                        <div class="glossary-item">
+                            <h3>Wikilink</h3>
+                            <p>Enlace interno entre notas usando la sintaxis [[nombre-nota]].</p>
+                        </div>
+                        <div class="glossary-item">
+                            <h3>PKM</h3>
+                            <p>Personal Knowledge Management - Sistema de gestión personal del conocimiento.</p>
+                        </div>
+                        <div class="glossary-item">
+                            <h3>Zettelkasten</h3>
+                            <p>Método de tomar notas que enfatiza las conexiones entre ideas.</p>
+                        </div>
+                        <div class="glossary-item">
+                            <h3>MOC</h3>
+                            <p>Map of Content - Mapa de contenido que organiza y conecta notas relacionadas.</p>
+                        </div>
+                        <div class="glossary-item">
+                            <h3>Markdown</h3>
+                            <p>Lenguaje de marcado ligero para formatear texto de manera simple y legible.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="resources-view" class="content-view">
+                    <h1>Recursos Adicionales</h1>
+                    <div class="resources-sections">
+                        <div class="resource-section">
+                            <h2>Comunidades Oficiales</h2>
+                            <ul class="resource-list">
+                                <li><a href="https://forum.obsidian.md" target="_blank">Obsidian Forum</a></li>
+                                <li><a href="https://help.obsidian.md" target="_blank">Obsidian Help</a></li>
+                                <li><a href="https://obsidian.md/community" target="_blank">Obsidian Community</a></li>
+                            </ul>
+                        </div>
+                        <div class="resource-section">
+                            <h2>Plugins Recomendados</h2>
+                            <ul class="resource-list">
+                                <li>Templater - Plantillas avanzadas</li>
+                                <li>Dataview - Consultas de datos</li>
+                                <li>Calendar - Vista de calendario</li>
+                                <li>Excalidraw - Dibujos y diagramas</li>
+                            </ul>
+                        </div>
+                        <div class="resource-section">
+                            <h2>YouTube Channels</h2>
+                            <ul class="resource-list">
+                                <li><a href="#" target="_blank">Nick Milo - Linking Your Thinking</a></li>
+                                <li><a href="#" target="_blank">Danny Hatcher</a></li>
+                                <li><a href="#" target="_blank">Santi Younger</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Certificate Modal -->
+        <div id="certificate-modal" class="modal hidden">
+            <div class="modal-content certificate-modal">
+                <button class="modal-close">&times;</button>
+                <div class="certificate">
+                    <div class="certificate-header">
+                        <h1>🎓 Certificado de Finalización</h1>
+                        <div class="certificate-decoration"></div>
+                    </div>
+                    <div class="certificate-body">
+                        <p class="certificate-text">Se certifica que</p>
+                        <h2 class="certificate-name">Usuario</h2>
+                        <p class="certificate-text">ha completado exitosamente el</p>
+                        <h3 class="certificate-course">Curso Completo de Obsidian</h3>
+                        <p class="certificate-description">
+                            Dominando la gestión personal del conocimiento y las herramientas avanzadas de Obsidian
+                        </p>
+                        <div class="certificate-date">
+                            <p>Fecha de finalización: <span id="completion-date"></span></p>
+                        </div>
+                    </div>
+                    <div class="certificate-footer">
+                        <div class="certificate-signature">
+                            <div class="signature-line"></div>
+                            <p>Instructor del Curso</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="certificate-actions">
+                    <button id="download-certificate" class="btn btn--primary">Descargar Certificado</button>
+                    <button id="share-certificate" class="btn btn--secondary">Compartir Logro</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
